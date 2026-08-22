@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Xml;
+using System.Text.RegularExpressions;
 using Newtonsoft.Json;
 
 namespace SakerLabb.Web.Services;
@@ -8,6 +9,8 @@ public class ImportService
 {
     private readonly ILogger<ImportService> _logger;
     private readonly HttpClient _http;
+
+    private static readonly Regex ValidHostPattern = new(@"^[a-zA-Z0-9.-]+$");
 
     public ImportService(ILogger<ImportService> logger, HttpClient http)
     {
@@ -49,17 +52,25 @@ public class ImportService
 
     public string Ping(string host)
     {
+        if(!ValidHostPattern.IsMatch(host))
+        {
+            throw new ArgumentException("Ogiltigt värde för host", nameof(host));
+        }
+
         var process = new Process
         {
             StartInfo = new ProcessStartInfo
             {
-                FileName = "cmd.exe",
-                Arguments = "/c ping -n 2 " + host,
+                FileName = "ping",
                 RedirectStandardOutput = true,
                 UseShellExecute = false,
-                CreateNoWindow = true
+                CreateNoWindow = true,
             }
         };
+
+        process.StartInfo.ArgumentList.Add("-n");
+        process.StartInfo.ArgumentList.Add("2");
+        process.StartInfo.ArgumentList.Add(host);
 
         process.Start();
         var output = process.StandardOutput.ReadToEnd();
