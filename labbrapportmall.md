@@ -68,9 +68,9 @@ Använd mönstret nedan per åtgärdat fynd. Varje åtgärd ska gå att spåra t
 ### Åtgärd 1
 
 ```
-Fynd:        (nr och regel-id/alert från tabellen ovan)
-Plats:       (fil och rad, eller URL)
-Bevis före:  (skärmbild eller rapportutdrag som visar fyndet)
+Fynd:        Nr 1, cs/sql-injection (CodeQL)
+Plats:       SakerLabb.Web/Data/UserRepository.cs, rad 99 (metoden "Delete")
+Bevis före:  Se "Bevis 1" i avsnitt 2 ovan (CodeQL-alert #12, cs/sql-injection, Show paths steg 1–4: från AccountController.DeleteUser till sink-raden command.CommandText = "DELETE FROM Users WHERE Id = " + userId; i UserRepository.cs:99)
 Bedömning:   (verkligt eller falskt positivt, kort motiverat)
 Åtgärd:      (vad du ändrade, med commit-hash)
 Bevis efter: (ny körning: CodeQL-alerten står som Fixed, eller ZAP-larmet är borta ur den nya rapporten)
