@@ -70,9 +70,9 @@ Använd mönstret nedan per åtgärdat fynd. Varje åtgärd ska gå att spåra t
 ```
 Fynd:        Nr 1, cs/sql-injection (CodeQL)
 Plats:       SakerLabb.Web/Data/UserRepository.cs, rad 99 (metoden "Delete")
-Bevis före:  Se "Bevis 1" i avsnitt 2 ovan (CodeQL-alert #12, cs/sql-injection, Show paths steg 1–4: från AccountController.DeleteUser till sink-raden command.CommandText = "DELETE FROM Users WHERE Id = " + userId; i UserRepository.cs:99)
-Bedömning:   (verkligt eller falskt positivt, kort motiverat)
-Åtgärd:      (vad du ändrade, med commit-hash)
+Bevis före:  Se "Bevis 1" i avsnitt 2 ovan (CodeQL-alert #12, cs/sql-injection, Show paths steg 1–4: från AccountController.DeleteUser till sink-raden 
+Bedömning:   Verkligt positivt
+Åtgärd:      Bytte strängkonkatenering mot parametriserad fråga: command.CommandText = "DELETE FROM Users WHERE Id = $id" med command.Parameters.AddWithValue("$id", userId). Commit 657b175.
 Bevis efter: (ny körning: CodeQL-alerten står som Fixed, eller ZAP-larmet är borta ur den nya rapporten)
 ```
 
